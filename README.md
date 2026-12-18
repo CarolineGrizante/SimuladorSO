@@ -1,55 +1,43 @@
-# Simulador SO- Versão Console
+<h1 align="center"> Operating System Simulator - Console Version </h1>
 
-Este projeto é um **simulador completo de Sistema Operacional**, desenvolvido em **C# (versão console)**, com o objetivo de reproduzir os principais componentes internos de um SO real, como gerenciamento de processos, threads, memória, escalonamento, E/S, sistema de arquivos e métricas.
+<p align="center">
+  A <strong>complete Operating System simulator</strong> developed in <strong>C# (Console Application)</strong>, designed to reproduce the core internal components of a real OS, including process and thread management, memory, CPU scheduling, I/O, file system, and metrics.
+</p>
 
-A estrutura do projeto é totalmente modular, permitindo fácil compreensão e expansão do simulador.
-
----
-
-## 🧩 Estrutura Geral do Projeto
-
-A solução é dividida em **10 módulos principais**, cada um representando um subsistema fundamental do Sistema Operacional.
+<p align="center">
+  <a href="README.pt-BR.md">🇧🇷 Read in Portuguese</a>
+</p>
 
 ---
 
-## ✅ 1. Núcleo 
-Parte central do simulador — o “motor” do SO.
+## Project Structure
 
-Arquivos:
+The solution is modularly divided into **10 main modules**, each representing a fundamental Operating System subsystem.
+
+### ✅ 1. Core (Kernel)
+Central engine of the simulator.
 - `Kernel.cs`
 - `Relogio.cs`
 - `RegistradorDeEventos.cs`
 - `Configuracoes.cs`
 - `CarregadorWorkload.cs`
 
----
-
-## ✅ 2. Processos 
-Gerenciamento de processos.
-
-Arquivos:
+### ✅ 2. Processes
+Process management subsystem.
 - `Processo.cs`
 - `PCB.cs`
 - `EstadoProcesso.cs`
 - `GerenciadorDeProcessos.cs`
 
----
-
-## ✅ 3. Threads 
-Subsistema de gerenciamento de threads.
-
-Arquivos:
+### ✅ 3. Threads
+Thread management subsystem.
 - `ThreadSimulada.cs`
 - `TCB.cs`
 - `EstadoThread.cs`
 - `GerenciadorDeThreads.cs`
 
----
-
-## ✅ 4. Escalonamento 
-Algoritmos de escalonamento de CPU.
-
-Arquivos:
+### ✅ 4. Scheduling
+CPU scheduling algorithms.
 - `IAlgoritmoEscalonamento.cs`
 - `FCFS.cs`
 - `RoundRobin.cs`
@@ -59,12 +47,8 @@ Arquivos:
 - `Escalonador.cs`
 - `TrocaDeContexto.cs`
 
----
-
-## ✅ 5. Memória 
-Modelo de memória virtual e física.
-
-Arquivos:
+### ✅ 5. Memory
+Virtual and physical memory model.
 - `GerenciadorDeMemoria.cs`
 - `Pagina.cs`
 - `TabelaDePaginas.cs`
@@ -74,12 +58,8 @@ Arquivos:
 - `EntradaTLB.cs`
 - `TLB.cs`
 
----
-
-## ✅ 6. Entrada e Saída 
-Simulação de dispositivos e operações de E/S.
-
-Arquivos:
+### ✅ 6. Input / Output (I/O)
+Device simulation and I/O operations.
 - `IDispositivo.cs`
 - `DispositivoDeBloco.cs`
 - `DispositivoDeCaractere.cs`
@@ -87,37 +67,25 @@ Arquivos:
 - `GerenciadorES.cs`
 - `Interrupcao.cs`
 
----
-
-## ✅ 7. Sistema de Arquivos 
-Mini File System simulado.
-
-Arquivos:
+### ✅ 7. File System
+Simulated Mini File System.
 - `SistemaDeArquivos.cs`
-- `INode.cs` ou `FCB.cs`
+- `INode.cs` or `FCB.cs`
 - `EntradaArquivo.cs`
 - `EntradaDiretorio.cs`
 - `ManipuladorArquivo.cs`
 - `TabelaDeAlocacao.cs`
-- `CacheDeBlocos.cs` *
+- `CacheDeBlocos.cs`
 
----
-
-## ✅ 8. Métricas 
-Sistema de coleta e registro de métricas do SO.
-
-Arquivos:
+### ✅ 8. Metrics
+OS metrics collection and logging system.
 - `GerenciadorDeMetricas.cs`
 - `MetricasProcesso.cs`
 - `MetricasDispositivo.cs`
 - `MetricasMemoria.cs`
 
----
-
-## ✅ 9. Interface (Menus) 
-Menus de interação pelo console.
-
-Arquivos:
+### ✅ 9. Interface (Menus)
+Console-based interactive menus.
 - `MenuPrincipal.cs`
 - `MenuProcessos.cs`
 - `MenuThreads.cs`
@@ -128,53 +96,78 @@ Arquivos:
 - `MenuMetricas.cs`
 - `MenuConfiguracoes.cs`
 
----
-
-## ✅ 10. Utilitários 
-Funções auxiliares.
-
-Arquivos:
+### ✅ 10. Utilities
+Helper functions and generators.
 - `GeradorIDs.cs`
 - `GeradorAleatorio.cs`
 
 ---
-## 📷 Imagens da Aplicação
 
-A pasta simulador contém **3 imagens** e **3 GIFs** demonstrando a execução e as telas do simulador. 
+## Screenshots and GIFs
 
-![Tela principal do simulador](Simulador/img1.png)  
-*Figura 1 — Carregando o arquivo texto.*
+The `Simulador` folder contains **3 screenshots** and **3 GIFs** demonstrating the simulator's execution and screens.
 
-![Analise do simulador](Simulador/img2.png)  
-*Figura 2 — Como o simulador analisa o arquivo texto.*
+![Main simulator screen](Simulador/img1.png)  
+*Figure 1 — Loading the text file.*
 
-![Relatório do simulador](Simulador/img3.png)  
-*Figura 3 — Relatório gerado pelo arquivo texto.*
+![Simulator analysis](Simulador/img2.png)  
+*Figure 2 — How the simulator parses the text file.*
 
-### Animações (GIFs)
-![Execução passo-a-passo](Simulador/gif1.gif)  
-*GIF 1 — Carregando o arquivo texto.*
+![Simulator report](Simulador/img3.png)  
+*Figure 3 — Report generated from the text file.*
 
-![Gerenciando um processo](Simulador/gif2.gif)  
-*GIF 2 — Adicionando e gerenciando um novo processo.*
+### Animations (GIFs)
 
-![Gerenciando uma thread](Simulador/gif3.gif)  
-*GIF 3 — Criando e gerenciando uma nova thread.*
+![Step-by-step execution](Simulador/gif1.gif)  
+*GIF 1 — Loading the text file.*
 
----
-## 🎯 Objetivo do Projeto
+![Managing a process](Simulador/gif2.gif)  
+*GIF 2 — Adding and managing a new process.*
 
-Este simulador foi desenvolvido com os seguintes objetivos:
-
-- Demonstrar de forma didática como funciona o interior de um Sistema Operacional.
-- Implementar uma arquitetura modular semelhante a sistemas reais.
-- Permitir experimentação e estudos de algoritmos de escalonamento, memória e E/S.
-- Facilitar o aprendizado através de menus e simulação interativa.
+![Managing a thread](Simulador/gif3.gif)  
+*GIF 3 — Creating and managing a new thread.*
 
 ---
 
-## ▶️ Como Executar
+## Project Objectives
 
-1. Clone o repositório:
-```bash
-git clone https://github.com/CarolineGrizante/SimuladorSO
+This simulator was built with the following goals:
+
+- Demonstrate didactically how the internals of an Operating System work.
+- Implement a modular architecture similar to real-world systems.
+- Enable experimentation and study of scheduling, memory, and I/O algorithms.
+- Facilitate learning through interactive menus and simulations.
+
+---
+
+## Technologies Used
+
+- **Language:** C# (.NET Console Application)
+- **Paradigm:** Object-Oriented Programming (OOP)
+- **Architecture:** Modular multi-subsystem design
+
+---
+
+## How to Run the Project
+
+### Prerequisites
+- [.NET SDK](https://dotnet.microsoft.com/download) installed
+- [Visual Studio](https://visualstudio.microsoft.com/) or VS Code (with C# extension)
+
+### Steps
+1. Clone this repository:
+   ```bash
+   git clone [https://github.com/CarolineGrizante/SimuladorSO.git](https://github.com/CarolineGrizante/SimuladorSO.git)
+   ```
+2. Navigate to the project folder:
+   ```bash
+   cd SimuladorSO
+   ```
+3. Open the `.sln` file in **Visual Studio** and press `F5` to build and run the project.
+   *(Or run `dotnet run` inside the project directory via the CLI.)*
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
